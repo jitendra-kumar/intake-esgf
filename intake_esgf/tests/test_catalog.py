@@ -381,11 +381,9 @@ def test_simplify_stream_links_multifile_opendap(monkeypatch):
     files = [f"/thredds/dodsC/x/tas_{i:02d}.nc" for i in range(11)]
     host_a = [f"https://a.example.org{f}" for f in files]
     host_b = [f"https://b.example.org{f}" for f in files]
-
     # one host, many files
     dsd = _simplify_stream_links([{"key": "k"}], {"k": list(host_a)})
     assert sorted(dsd["k"]) == host_a
-
     # the same files replicated on two hosts, keep the files from one host
     dsd = _simplify_stream_links([{"key": "k"}], {"k": host_a + host_b})
     assert sorted(dsd["k"]) == host_a
